@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Modern Indigo/Slate Palette */
+  --color-background-warm: #ffffff; /* pure white for clean look */
+  --color-text-main: #1e293b; /* slate-800 - softer than black */
+  
+  --color-accent: #4f46e5; /* indigo-600 - vibrant primary */
+  --color-accent-hover: #4338ca; /* indigo-700 */
+  --color-accent-light: #6366f1; /* indigo-500 */
+  
+  --color-highlight: #f1f5f9; /* slate-100 */
+  --color-secondary: #0ea5e9; /* sky-500 for secondary interactions */
+  --color-success: #10b981; /* emerald-500 */
+  --color-error: #f43f5e; /* rose-500 */
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Animations */
+  --animate-fade-in: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Dark Mode Overrides */
+html.dark {
+  --color-background-warm: #0f172a; /* slate-900 */
+  --color-text-main: #f8fafc; /* slate-50 */
+  --color-highlight: #1e293b; /* slate-800 */
+  --color-accent: #6366f1; /* indigo-500 - lighter for dark mode */
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-background-warm);
+    color: var(--color-text-main);
+  }
+
+  /* Global Input Readability Fix */
+  input, textarea, select {
+    color: #ffffff !important; /* Force white text */
+    caret-color: #ffffff; /* White cursor */
+  }
+
+  /* Placeholder Styling */
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important; /* Slate-400 - readable but dim */
+    opacity: 1;
+  }
+  
+  /* Ensure backgrounds provide contrast if they aren't already handled by classes */
+  /* We won't force background-color globally to avoid breaking specific designs, 
+     but we ensure text prominence. */
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-lg border border-white/10 shadow-xl;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-500/10;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
